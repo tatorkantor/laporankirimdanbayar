@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPG 3 KG - Form & Cek Pembayaran</title>
+  <style>
+    /* Tema: Slate Grid UI (Soft Maskulin) */
+    :root {
+      --bg-page: #eef2f5;
+      --bg-grad-top: #e7edf2;
+      --surface: #ffffff;
+      --surface-subtle: #f6f8fa;
+      --accent-soft: #eaf1f8;
+      --header-bg: #e2e9f0;
+      --border-soft: #d5dde4;
+      --border-grid: #c8d2dc;
+      --border-strong: #b8c6d4;
+      --accent-dark: #1f2d3d;
+      --accent: #3b6998;
+      --accent-hover: #2f557d;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --text-soft: #7b8794;
+      --success: #2b7a5b;
+      --success-soft: #e7f4ee;
+      --success-border: #9fd3bc;
+      --warning: #9c6214;
+      --warning-soft: #fdf6ea;
+      --warning-border: #eccd96;
+      --danger: #9e2a2b;
+      --danger-soft: #fdf3f2;
+      --danger-border: #e8b4b0;
+      --shadow-card: 0 8px 24px rgba(31, 45, 61, 0.06);
+      --shadow-sm: 0 2px 8px rgba(31, 45, 61, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-page) 100%);
+      margin: 0;
+      padding: 14px 12px 28px;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .top-banner-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 16px 14px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .banner-main-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 0 0 6px 0;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .banner-main-title::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .banner-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0 0 6px 0;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .banner-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .accordion-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      background-color: var(--surface);
+    }
+
+    .accordion-card.open .accordion-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-grid);
+    }
+
+    .accordion-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .eye-toggle-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 10px;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .eye-toggle-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background-color: var(--accent);
+    }
+
+    .eye-toggle-btn .icon-eye-open {
+      display: none;
+    }
+
+    .eye-toggle-btn .icon-eye-closed {
+      display: block;
+    }
+
+    .accordion-card.open .eye-toggle-btn .icon-eye-open {
+      display: block;
+    }
+
+    .accordion-card.open .eye-toggle-btn .icon-eye-closed {
+      display: none;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 14px 14px 14px;
+      border-top: 1px solid var(--border-soft);
+      background-color: var(--surface);
+    }
+
+    .accordion-card.open .accordion-body {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .field-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .field-label {
+      width: 112px;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      padding-top: 8px;
+    }
+
+    .field-colon {
+      font-weight: 700;
+      color: var(--text-soft);
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+
+    .field-control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 30px 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background-color: var(--surface-subtle);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    input.calendar-select-input {
+      padding-right: 54px;
+      cursor: pointer;
+      background-color: var(--surface-subtle);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background-color: var(--surface);
+      outline: none;
+    }
+
+    .cal-trigger-btn {
+      position: absolute;
+      right: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .cal-trigger-btn:hover {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .hidden-date-picker {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+
+    .clear-btn {
+      display: none;
+      position: absolute;
+      right: 7px;
+      background: var(--header-bg);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-grid);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .clear-btn.date-clear-btn {
+      right: 31px;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .clear-btn:hover {
+      background: var(--border-grid);
+      color: var(--accent-dark);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .btn-group.hidden {
+      display: none;
+    }
+
+    .choice-btn {
+      background-color: var(--surface-subtle);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: filter 0.2s;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .submit-btn:disabled {
+      background: var(--border-strong);
+      filter: none;
+      cursor: not-allowed;
+    }
+
+    .reset-btn {
+      width: 100%;
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .reset-btn:hover {
+      background-color: #f9e4e2;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      width: 100%;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border-grid);
+    }
+
+    .filter-chip {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      background-color: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 6px 4px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .setoran-btn-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .setoran-code-btn {
+      background-color: var(--surface-subtle);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .setoran-code-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .setoran-code-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .data-list-wrap {
+      font-size: 12px;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .data-item {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .data-item.clickable-complete {
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 9px 8px;
+      margin: 0 -8px;
+      transition: background-color 0.12s;
+    }
+
+    .data-item.clickable-complete:hover {
+      background-color: var(--surface-subtle);
+    }
+
+    .data-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .data-item:first-child {
+      padding-top: 2px;
+    }
+
+    .data-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .data-nama {
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .data-sub {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .data-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .data-bottom-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .progress-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--header-bg);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .item-bottom-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-data-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--warning-border);
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .edit-data-btn:hover {
+      background-color: #faeacc;
+    }
+
+    .lanjut-form-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lanjut-form-btn:hover {
+      background-color: var(--header-bg);
+    }
+
+    .hapus-data-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--danger-border);
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .hapus-data-btn:hover {
+      background-color: #f9e4e2;
+    }
+
+    .badge-incomplete {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .badge-complete {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .verifikasi-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .total-bayar-card {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-grid);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .total-bayar-sub-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .total-bayar-sub-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .total-bayar-sub-val {
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .total-bayar-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .total-bayar-nominal {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .verifikasi-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .verifikasi-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .verifikasi-btn:disabled {
+      background: var(--border-strong);
+      filter: none;
+      cursor: not-allowed;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 8px 0;
+      font-size: 12px;
+      white-space: normal;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 45, 61, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .modal-box.edit-modal-box {
+      max-width: 440px;
+      text-align: left;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .modal-box p {
+      margin: 0 0 12px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .section-divider-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 14px 0 10px 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-grid);
+    }
+
+    .readonly-summary {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-grid);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      line-height: 1.45;
+    }
+
+    .detail-list {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-grid);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-row:first-child {
+      padding-top: 0;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .detail-val {
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-batal {
+      flex: 1;
+      background-color: var(--surface-subtle);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-strong);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-batal:hover {
+      background-color: var(--header-bg);
+    }
+
+    .btn-konfirmasi {
+      flex: 1;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-konfirmasi:disabled {
+      background: var(--border-strong);
+      cursor: not-allowed;
+    }
+
+    .btn-danger-confirm {
+      flex: 1;
+      background-color: var(--danger);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-confirm:disabled {
+      background-color: var(--danger-border);
+      cursor: not-allowed;
+    }
+
+    .popup-icon {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .popup-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .popup-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .popup-ok-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .popup-ok-btn.error {
+      background: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-banner-card">
+    <h1 class="banner-main-title">LPG 3 KG</h1>
+    <p class="banner-subtitle">Form Update Informasi Pengiriman Elpiji<br>sekaligus Cek Status Pembayaran</p>
+    <p class="banner-date" id="tanggalHariIni"></p>
+  </div>
+
+  <div class="accordion-card" id="cardFormPengiriman">
+    <div class="accordion-header">
+      <span class="accordion-title">Form Pengiriman LPG</span>
+      <button type="button" class="eye-toggle-btn" onclick="toggleKartuForm()" title="Buka / Tutup">
+        <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <svg class="icon-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="accordion-body">
+      <form id="pengirimanForm">
+        <div class="form-row">
+          <div class="field-grid">
+            <label class="field-label" for="namaPangkalan">A. Nama Pangkalan</label>
+            <span class="field-colon">:</span>
+            <div class="field-control">
+              <div class="input-wrapper">
+                <input type="text" id="namaPangkalan" name="namaPangkalan" placeholder="Pilih atau isi manual nama pangkalan" required oninput="onKolomBChange()">
+                <button type="button" class="clear-btn" id="clearB" onclick="batalkanKolomB()" title="Batalkan">×</button>
+              </div>
+              <div class="btn-group" id="pangkalanButtons">
+                <button type="button" class="choice-btn" onclick="pilihPangkalan('Addy')">ADDY</button>
+                <button type="button" class="choice-btn" onclick="pilihPangkalan('Nurhayati')">NURHAYATI</button>
+                <button type="button" class="choice-btn" onclick="pilihPangkalan('Toko Mifta Tirta')">TOKO MIFTA TIRTA</button>
+                <button type="button" class="choice-btn" onclick="pilihPangkalan('UD. Wahyu')">UD. WAHYU</button>
+                <button type="button" class="choice-btn" onclick="pilihPangkalan('Urip')">URIP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-grid">
+            <label class="field-label" for="tanggalKirim">B. Tanggal Kirim</label>
+            <span class="field-colon">:</span>
+            <div class="field-control">
+              <div class="input-wrapper">
+                <input type="text" class="calendar-select-input" id="tanggalKirim" name="tanggalKirimDisplay" readonly required onclick="bukaKalender('kalenderPicker')">
+                <button type="button" class="clear-btn date-clear-btn" id="clearTglKirim" onclick="hapusTanggal('tanggalKirim', 'kalenderPicker', 'clearTglKirim')" title="Hapus Tanggal">×</button>
+                <button type="button" class="cal-trigger-btn" onclick="bukaKalender('kalenderPicker')" title="Pilih Tanggal dari Kalender">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </button>
+                <input type="date" class="hidden-date-picker" id="kalenderPicker" onchange="onKalenderDipilih('kalenderPicker', 'tanggalKirim', 'clearTglKirim')">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-grid">
+            <label class="field-label" for="jumlahKirim">C. Jumlah Kirim</label>
+            <span class="field-colon">:</span>
+            <div class="field-control">
+              <div class="input-wrapper">
+                <input type="number" id="jumlahKirim" name="jumlahKirim" placeholder="Isi manual jumlah kirim" min="1" required oninput="toggleClearBtn('jumlahKirim', 'clearD')">
+                <button type="button" class="clear-btn" id="clearD" onclick="batalkanKolom('jumlahKirim', 'clearD')" title="Batalkan">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-grid">
+            <label class="field-label" for="hargaSatuan">D. Harga Satuan</label>
+            <span class="field-colon">:</span>
+            <div class="field-control">
+              <div class="input-wrapper">
+                <input type="number" id="hargaSatuan" name="hargaSatuan" placeholder="Pilih atau isi manual harga satuan" required oninput="onKolomEChange()">
+                <button type="button" class="clear-btn" id="clearE" onclick="batalkanKolomE()" title="Batalkan">×</button>
+              </div>
+              <div class="btn-group" id="hargaButtons">
+                <button type="button" class="choice-btn" onclick="pilihHarga('16000')">16.000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Kirim Data</button>
+        <button type="button" class="reset-btn" id="resetBtn" onclick="resetSemuaForm()">Reset Form</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="accordion-card" id="cardRiwayat">
+    <div class="accordion-header">
+      <span class="accordion-title">Riwayat</span>
+      <button type="button" class="eye-toggle-btn" onclick="toggleKartuRiwayat()" title="Buka / Tutup">
+        <svg class="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <svg class="icon-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="accordion-body">
+      <div class="filter-toolbar" id="filterToolbar">
+        <button type="button" class="filter-chip active" data-filter="belum_lengkap" onclick="setFilterRiwayat('belum_lengkap', this)">Belum Lengkap</button>
+        <button type="button" class="filter-chip" data-filter="sudah_lengkap" onclick="setFilterRiwayat('sudah_lengkap', this)">Sudah Lengkap</button>
+        <button type="button" class="filter-chip" data-filter="belum_verifikasi" onclick="setFilterRiwayat('belum_verifikasi', this)">Belum Verifikasi</button>
+      </div>
+
+      <div id="setoranCodeButtons" class="setoran-btn-list" style="display: none;"></div>
+      <div class="data-list-wrap" id="bodyRiwayat">
+        <div class="empty-msg">Klik ikon mata untuk memuat data.</div>
+      </div>
+      <div id="verifikasiFooterWrap" style="display: none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Detail Lengkap Data (Khusus item Sudah Lengkap saat diklik) -->
+<div class="modal-overlay" id="detailLengkapModal">
+  <div class="modal-box edit-modal-box">
+    <h3>Detail Data Tersimpan</h3>
+    <p>Rincian lengkap data yang tersimpan untuk dikoreksi.</p>
+    <div class="detail-list" id="detailLengkapBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-batal" onclick="tutupModalDetailLengkap()">Tutup</button>
+      <button type="button" class="btn-konfirmasi" id="btnDariDetailKeEdit">Edit Semua Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Konfirmasi Hapus Data (Khusus item Sudah Lengkap) -->
+<div class="modal-overlay" id="hapusLengkapModal">
+  <div class="modal-box">
+    <div class="popup-icon">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="15" y1="9" x2="9" y2="15"></line>
+        <line x1="9" y1="9" x2="15" y2="15"></line>
+      </svg>
+    </div>
+    <div class="popup-title">Hapus Data Ini?</div>
+    <div class="popup-desc" id="hapusLengkapDesc">Data yang dihapus akan hilang dari Spreadsheet.</div>
+    <div class="modal-actions">
+      <button type="button" class="btn-batal" onclick="tutupModalHapusLengkap()">Batal</button>
+      <button type="button" class="btn-danger-confirm" id="btnKonfirmasiHapusLengkap" onclick="eksekusiHapusDataLengkap()">Hapus Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Semua Data Tersimpan (Khusus tab Sudah Lengkap) -->
+<div class="modal-overlay" id="editSemuaModal">
+  <div class="modal-box edit-modal-box">
+    <h3>Edit Semua Data Tersimpan</h3>
+    <p>Ubah data pengiriman maupun data pembayaran/setoran pada baris ini. Kolom No &amp; Jumlah Bayar tetap otomatis.</p>
+
+    <div class="section-divider-title" style="margin-top: 4px; padding-top: 0; border-top: none;">Data Pengiriman</div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaNama">A. Nama Pangkalan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="semuaNama" oninput="onSemuaNamaChange()">
+            <button type="button" class="clear-btn" id="clearSemuaNama" onclick="clearSemuaNama()" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="semuaNamaButtons">
+            <button type="button" class="choice-btn" onclick="pilihSemuaNama('Addy')">ADDY</button>
+            <button type="button" class="choice-btn" onclick="pilihSemuaNama('Nurhayati')">NURHAYATI</button>
+            <button type="button" class="choice-btn" onclick="pilihSemuaNama('Toko Mifta Tirta')">TOKO MIFTA TIRTA</button>
+            <button type="button" class="choice-btn" onclick="pilihSemuaNama('UD. Wahyu')">UD. WAHYU</button>
+            <button type="button" class="choice-btn" onclick="pilihSemuaNama('Urip')">URIP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaTglKirim">B. Tanggal Kirim</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="semuaTglKirim" readonly onclick="bukaKalender('pickerSemuaTglKirim')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearSemuaTglKirim" onclick="hapusTanggal('semuaTglKirim', 'pickerSemuaTglKirim', 'clearSemuaTglKirim')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerSemuaTglKirim')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerSemuaTglKirim" onchange="onKalenderDipilih('pickerSemuaTglKirim', 'semuaTglKirim', 'clearSemuaTglKirim')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaJumlah">C. Jumlah Kirim</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="number" id="semuaJumlah" min="1" oninput="toggleClearBtn('semuaJumlah', 'clearSemuaJumlah')">
+            <button type="button" class="clear-btn" id="clearSemuaJumlah" onclick="batalkanKolom('semuaJumlah', 'clearSemuaJumlah')" title="Batalkan">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaHarga">D. Harga Satuan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="number" id="semuaHarga" oninput="onSemuaHargaChange()">
+            <button type="button" class="clear-btn" id="clearSemuaHarga" onclick="clearSemuaHarga()" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="semuaHargaButtons">
+            <button type="button" class="choice-btn" onclick="pilihSemuaHarga('16000')">16.000</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider-title">Data Pembayaran &amp; Setoran</div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaTglBayar">G. Tanggal Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="semuaTglBayar" readonly onclick="bukaKalender('pickerSemuaTglBayar')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearSemuaTglBayar" onclick="hapusTanggal('semuaTglBayar', 'pickerSemuaTglBayar', 'clearSemuaTglBayar')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerSemuaTglBayar')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerSemuaTglBayar" onchange="onKalenderDipilih('pickerSemuaTglBayar', 'semuaTglBayar', 'clearSemuaTglBayar')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaStatus">H. Status Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="semuaStatus" oninput="onEditChoiceInput('semuaStatus', 'btnSemuaStatus', 'clearSemuaStatus')">
+            <button type="button" class="clear-btn" id="clearSemuaStatus" onclick="clearEditChoice('semuaStatus', 'btnSemuaStatus', 'clearSemuaStatus')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnSemuaStatus">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('semuaStatus', 'btnSemuaStatus', 'clearSemuaStatus', 'Sudah Bayar')">SUDAH BAYAR</button>
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('semuaStatus', 'btnSemuaStatus', 'clearSemuaStatus', 'Belum Bayar')">BELUM BAYAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaMetode">I. Metode Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="semuaMetode" oninput="onEditChoiceInput('semuaMetode', 'btnSemuaMetode', 'clearSemuaMetode')">
+            <button type="button" class="clear-btn" id="clearSemuaMetode" onclick="clearEditChoice('semuaMetode', 'btnSemuaMetode', 'clearSemuaMetode')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnSemuaMetode">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('semuaMetode', 'btnSemuaMetode', 'clearSemuaMetode', 'Tunai')">TUNAI</button>
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('semuaMetode', 'btnSemuaMetode', 'clearSemuaMetode', 'Transfer')">TRANSFER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaTglSetor">J. Tanggal Setor</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="semuaTglSetor" readonly onclick="bukaKalender('pickerSemuaTglSetor')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearSemuaTglSetor" onclick="hapusTanggal('semuaTglSetor', 'pickerSemuaTglSetor', 'clearSemuaTglSetor')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerSemuaTglSetor')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerSemuaTglSetor" onchange="onKalenderDipilih('pickerSemuaTglSetor', 'semuaTglSetor', 'clearSemuaTglSetor')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="semuaBukti">K. No Bukti Setor</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="semuaBukti" oninput="toggleClearBtn('semuaBukti', 'clearSemuaBukti')">
+            <button type="button" class="clear-btn" id="clearSemuaBukti" onclick="batalkanKolom('semuaBukti', 'clearSemuaBukti')" title="Batalkan">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-bottom: 0;">
+      <div class="field-grid">
+        <label class="field-label" for="semuaKeterangan">L. Keterangan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="semuaKeterangan" oninput="onEditChoiceInput('semuaKeterangan', 'btnSemuaKeterangan', 'clearSemuaKet')">
+            <button type="button" class="clear-btn" id="clearSemuaKet" onclick="clearEditChoice('semuaKeterangan', 'btnSemuaKeterangan', 'clearSemuaKet')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnSemuaKeterangan">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('semuaKeterangan', 'btnSemuaKeterangan', 'clearSemuaKet', 'Tidak Ada')">TIDAK ADA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-batal" onclick="tutupModalEditSemua()">Batal</button>
+      <button type="button" class="btn-konfirmasi" id="btnSimpanEditSemua" onclick="simpanEditSemuaKeSpreadsheet()">Simpan Semua</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Data Pengiriman Tersimpan (Kolom B-E, untuk Belum Lengkap) -->
+<div class="modal-overlay" id="editPengirimanModal">
+  <div class="modal-box edit-modal-box">
+    <h3>Edit Data Tersimpan</h3>
+    <p>Ubah data pengiriman yang sudah tersimpan (Nama Pangkalan, Tanggal Kirim, Jumlah Kirim, Harga Satuan). No &amp; Jumlah Bayar tetap otomatis.</p>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editAwalNama">A. Nama Pangkalan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="editAwalNama" oninput="onEditAwalNamaChange()">
+            <button type="button" class="clear-btn" id="clearEditAwalNama" onclick="clearEditAwalNama()" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="editAwalNamaButtons">
+            <button type="button" class="choice-btn" onclick="pilihEditAwalNama('Addy')">ADDY</button>
+            <button type="button" class="choice-btn" onclick="pilihEditAwalNama('Nurhayati')">NURHAYATI</button>
+            <button type="button" class="choice-btn" onclick="pilihEditAwalNama('Toko Mifta Tirta')">TOKO MIFTA TIRTA</button>
+            <button type="button" class="choice-btn" onclick="pilihEditAwalNama('UD. Wahyu')">UD. WAHYU</button>
+            <button type="button" class="choice-btn" onclick="pilihEditAwalNama('Urip')">URIP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editAwalTgl">B. Tanggal Kirim</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="editAwalTgl" readonly onclick="bukaKalender('pickerAwalTgl')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearEditAwalTgl" onclick="hapusTanggal('editAwalTgl', 'pickerAwalTgl', 'clearEditAwalTgl')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerAwalTgl')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerAwalTgl" onchange="onKalenderDipilih('pickerAwalTgl', 'editAwalTgl', 'clearEditAwalTgl')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editAwalJumlah">C. Jumlah Kirim</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="number" id="editAwalJumlah" min="1" oninput="toggleClearBtn('editAwalJumlah', 'clearEditAwalJumlah')">
+            <button type="button" class="clear-btn" id="clearEditAwalJumlah" onclick="batalkanKolom('editAwalJumlah', 'clearEditAwalJumlah')" title="Batalkan">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-bottom: 0;">
+      <div class="field-grid">
+        <label class="field-label" for="editAwalHarga">D. Harga Satuan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="number" id="editAwalHarga" oninput="onEditAwalHargaChange()">
+            <button type="button" class="clear-btn" id="clearEditAwalHarga" onclick="clearEditAwalHarga()" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="editAwalHargaButtons">
+            <button type="button" class="choice-btn" onclick="pilihEditAwalHarga('16000')">16.000</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-batal" onclick="tutupModalEditPengiriman()">Batal</button>
+      <button type="button" class="btn-konfirmasi" id="btnSimpanEditPengiriman" onclick="simpanEditPengirimanKeSpreadsheet()">Simpan Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Lanjutkan Form (Kolom G-L, untuk Belum Lengkap) -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box edit-modal-box">
+    <h3>Lanjutkan Form</h3>
+    <p>Kolom No &amp; Jumlah Bayar tetap otomatis. Jika sudah lengkap &amp; terverifikasi, baris otomatis hilang dari tampilan dan baris di Spreadsheet berwarna hijau.</p>
+
+    <div class="readonly-summary" id="editReadonlyInfo"></div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editTglBayar">G. Tanggal Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="editTglBayar" placeholder="Pilih tanggal bayar" readonly onclick="bukaKalender('pickerTglBayar')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearEditTglBayar" onclick="hapusTanggal('editTglBayar', 'pickerTglBayar', 'clearEditTglBayar')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerTglBayar')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerTglBayar" onchange="onKalenderDipilih('pickerTglBayar', 'editTglBayar', 'clearEditTglBayar')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editStatusBayar">H. Status Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="editStatusBayar" placeholder="Pilih atau ketik status" oninput="onEditChoiceInput('editStatusBayar', 'btnGroupStatus', 'clearEditStatus')">
+            <button type="button" class="clear-btn" id="clearEditStatus" onclick="clearEditChoice('editStatusBayar', 'btnGroupStatus', 'clearEditStatus')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnGroupStatus">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('editStatusBayar', 'btnGroupStatus', 'clearEditStatus', 'Sudah Bayar')">SUDAH BAYAR</button>
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('editStatusBayar', 'btnGroupStatus', 'clearEditStatus', 'Belum Bayar')">BELUM BAYAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editMetodeBayar">I. Metode Bayar</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="editMetodeBayar" placeholder="Pilih atau ketik metode" oninput="onEditChoiceInput('editMetodeBayar', 'btnGroupMetode', 'clearEditMetode')">
+            <button type="button" class="clear-btn" id="clearEditMetode" onclick="clearEditChoice('editMetodeBayar', 'btnGroupMetode', 'clearEditMetode')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnGroupMetode">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('editMetodeBayar', 'btnGroupMetode', 'clearEditMetode', 'Tunai')">TUNAI</button>
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('editMetodeBayar', 'btnGroupMetode', 'clearEditMetode', 'Transfer')">TRANSFER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editTglSetor">J. Tanggal Setor</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" class="calendar-select-input" id="editTglSetor" placeholder="Pilih tanggal setor" readonly onclick="bukaKalender('pickerTglSetor')">
+            <button type="button" class="clear-btn date-clear-btn" id="clearEditTglSetor" onclick="hapusTanggal('editTglSetor', 'pickerTglSetor', 'clearEditTglSetor')" title="Hapus Tanggal">×</button>
+            <button type="button" class="cal-trigger-btn" onclick="bukaKalender('pickerTglSetor')" title="Pilih Tanggal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+            <input type="date" class="hidden-date-picker" id="pickerTglSetor" onchange="onKalenderDipilih('pickerTglSetor', 'editTglSetor', 'clearEditTglSetor')">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field-grid">
+        <label class="field-label" for="editNoBukti">K. No Bukti Setor</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="editNoBukti" placeholder="Masukkan no bukti setor" oninput="toggleClearBtn('editNoBukti', 'clearEditBukti')">
+            <button type="button" class="clear-btn" id="clearEditBukti" onclick="batalkanKolom('editNoBukti', 'clearEditBukti')" title="Batalkan">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-bottom: 0;">
+      <div class="field-grid">
+        <label class="field-label" for="editKeterangan">L. Keterangan</label>
+        <span class="field-colon">:</span>
+        <div class="field-control">
+          <div class="input-wrapper">
+            <input type="text" id="editKeterangan" placeholder="Tambahkan keterangan" oninput="onEditChoiceInput('editKeterangan', 'btnGroupKeterangan', 'clearEditKet')">
+            <button type="button" class="clear-btn" id="clearEditKet" onclick="clearEditChoice('editKeterangan', 'btnGroupKeterangan', 'clearEditKet')" title="Batalkan">×</button>
+          </div>
+          <div class="btn-group" id="btnGroupKeterangan">
+            <button type="button" class="choice-btn" onclick="pilihEditChoice('editKeterangan', 'btnGroupKeterangan', 'clearEditKet', 'Tidak Ada')">TIDAK ADA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-batal" onclick="tutupModalEdit()">Batal</button>
+      <button type="button" class="btn-konfirmasi" id="btnSimpanEdit" onclick="simpanEditKeSpreadsheet()">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Notifikasi -->
+<div class="modal-overlay" id="notifModal">
+  <div class="modal-box">
+    <div class="popup-icon" id="popupIcon"></div>
+    <div class="popup-title" id="popupTitle"></div>
+    <div class="popup-desc" id="popupDesc"></div>
+    <button type="button" class="popup-ok-btn" id="popupOkBtn" onclick="tutupNotifPopup()">OK</button>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZ7uXhF-n5qk7yRq8uC5xxU1fmfJpj3v9MNzL6SGqy_J7dRUzyh_ChTSqnOtlKFV0ZdA/exec';
+  const SPREADSHEET_ID = '1867J7RZMDygrpHsl9LfhWJlG3vyDnbUY8yWXUFm7Jqo';
+  const SHEET_NAME = 'Kirim dan Bayar';
+
+  const BULAN_ID = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  let sheetData = [];
+  let activeFilter = 'belum_lengkap';
+  let selectedSetoranCode = '';
+  let editingRowNumber = null;
+  let editingPengirimanRow = null;
+  let editingSemuaRow = null;
+  let deletingRowNumber = null;
+
+  function formatTanggalIndonesia(dateObj) {
+    const tgl = dateObj.getDate();
+    const bln = BULAN_ID[dateObj.getMonth()];
+    const thn = dateObj.getFullYear();
+    return `${tgl} ${bln} ${thn}`;
+  }
+
+  function toIsoDateString(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function bukaKalender(pickerId) {
+    const picker = document.getElementById(pickerId);
+    if (typeof picker.showPicker === 'function') {
+      picker.showPicker();
+    } else {
+      picker.style.pointerEvents = 'auto';
+      picker.style.width = '30px';
+      picker.style.height = '30px';
+      picker.focus();
+      picker.click();
+      setTimeout(() => {
+        picker.style.pointerEvents = 'none';
+        picker.style.width = '1px';
+        picker.style.height = '1px';
+      }, 300);
+    }
+  }
+
+  function onKalenderDipilih(pickerId, targetInputId, clearBtnId) {
+    const picker = document.getElementById(pickerId);
+    if (!picker.value) return;
+    const parts = picker.value.split('-');
+    if (parts.length === 3) {
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      document.getElementById(targetInputId).value = formatTanggalIndonesia(dt);
+      if (clearBtnId) toggleClearBtn(targetInputId, clearBtnId);
+    }
+  }
+
+  function hapusTanggal(targetInputId, pickerId, clearBtnId) {
+    document.getElementById(targetInputId).value = '';
+    if (pickerId) {
+      const picker = document.getElementById(pickerId);
+      if (picker) picker.value = '';
+    }
+    if (clearBtnId) toggleClearBtn(targetInputId, clearBtnId);
+  }
+
+  function setTanggalDefault() {
+    const hariIni = new Date();
+    document.getElementById('tanggalHariIni').innerText = formatTanggalIndonesia(hariIni);
+
+    const tglInput = document.getElementById('tanggalKirim');
+    tglInput.value = formatTanggalIndonesia(hariIni);
+
+    const picker = document.getElementById('kalenderPicker');
+    picker.value = toIsoDateString(hariIni);
+    toggleClearBtn('tanggalKirim', 'clearTglKirim');
+  }
+
+  setTanggalDefault();
+
+  function toggleKartuForm() {
+    document.getElementById('cardFormPengiriman').classList.toggle('open');
+  }
+
+  function toggleClearBtn(inputId, btnId) {
+    const val = document.getElementById(inputId).value;
+    const btn = document.getElementById(btnId);
+    if (val && String(val).trim().length > 0) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }
+
+  function batalkanKolom(inputId, btnId) {
+    document.getElementById(inputId).value = '';
+    toggleClearBtn(inputId, btnId);
+    document.getElementById(inputId).focus();
+  }
+
+  function pilihPangkalan(nama) {
+    document.getElementById('namaPangkalan').value = nama;
+    document.getElementById('pangkalanButtons').classList.add('hidden');
+    toggleClearBtn('namaPangkalan', 'clearB');
+  }
+
+  function onKolomBChange() {
+    const val = document.getElementById('namaPangkalan').value.trim();
+    document.getElementById('pangkalanButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('namaPangkalan', 'clearB');
+  }
+
+  function batalkanKolomB() {
+    document.getElementById('namaPangkalan').value = '';
+    document.getElementById('pangkalanButtons').classList.remove('hidden');
+    toggleClearBtn('namaPangkalan', 'clearB');
+    document.getElementById('namaPangkalan').focus();
+  }
+
+  function pilihHarga(harga) {
+    document.getElementById('hargaSatuan').value = harga;
+    document.getElementById('hargaButtons').classList.add('hidden');
+    toggleClearBtn('hargaSatuan', 'clearE');
+  }
+
+  function onKolomEChange() {
+    const val = document.getElementById('hargaSatuan').value.trim();
+    document.getElementById('hargaButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('hargaSatuan', 'clearE');
+  }
+
+  function batalkanKolomE() {
+    document.getElementById('hargaSatuan').value = '';
+    document.getElementById('hargaButtons').classList.remove('hidden');
+    toggleClearBtn('hargaSatuan', 'clearE');
+    document.getElementById('hargaSatuan').focus();
+  }
+
+  function tutupSemuaKartu() {
+    document.getElementById('cardFormPengiriman').classList.remove('open');
+    document.getElementById('cardRiwayat').classList.remove('open');
+  }
+
+  function resetSemuaForm() {
+    document.getElementById('pengirimanForm').reset();
+    document.getElementById('pangkalanButtons').classList.remove('hidden');
+    document.getElementById('hargaButtons').classList.remove('hidden');
+    toggleClearBtn('namaPangkalan', 'clearB');
+    toggleClearBtn('jumlahKirim', 'clearD');
+    toggleClearBtn('hargaSatuan', 'clearE');
+    setTanggalDefault();
+    tutupSemuaKartu();
+  }
+
+  function ambilDataSpreadsheet() {
+    return new Promise((resolve, reject) => {
+      const cbName = 'gvizCallback_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SPREADSHEET_ID)}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tqx=responseHandler:${cbName}`;
+
+      const scriptEl = document.createElement('script');
+
+      window[cbName] = function(resp) {
+        cleanup();
+        if (!resp || resp.status === 'error') {
+          reject(new Error('Gagal membaca spreadsheet. Pastikan akses link sheet diatur ke "Anyone with the link: Viewer".'));
+          return;
+        }
+
+        const rows = [];
+        const tableRows = (resp.table && resp.table.rows) ? resp.table.rows : [];
+
+        tableRows.forEach((r, idx) => {
+          const c = r.c || [];
+          const getRaw = (i) => (c[i] && c[i].v !== null && c[i].v !== undefined) ? String(c[i].v).trim() : '';
+          const getFormatted = (i) => {
+            if (!c[i]) return '';
+            if (c[i].f !== null && c[i].f !== undefined && String(c[i].f).trim() !== '') {
+              return String(c[i].f).trim();
+            }
+            if (c[i].v !== null && c[i].v !== undefined) {
+              return String(c[i].v).trim();
+            }
+            return '';
+          };
+
+          const no = getFormatted(0);
+          const nama = getRaw(1);
+          const tglKirim = getFormatted(2);
+          const jmlKirim = getFormatted(3);
+          const hargaSatuan = getFormatted(4);
+          const jmlBayar = getFormatted(5);
+          const tglBayar = getFormatted(6);
+          const statusBayar = getRaw(7);
+          const metodeBayar = getRaw(8);
+          const tglSetor = getFormatted(9);
+          const noBuktiSetor = getFormatted(10) || getRaw(10);
+          const keterangan = getRaw(11);
+
+          const verifiedKey = `verified_${SPREADSHEET_ID}_${idx + 2}_${noBuktiSetor}`;
+          const isVerifiedLocal = localStorage.getItem(verifiedKey) === 'true';
+
+          if (nama !== '') {
+            rows.push({
+              rowNumber: idx + 2,
+              no,
+              nama,
+              tglKirim,
+              jmlKirim,
+              hargaSatuan,
+              jmlBayar,
+              tglBayar,
+              statusBayar,
+              metodeBayar,
+              tglSetor,
+              noBuktiSetor,
+              keterangan,
+              terverifikasi: isVerifiedLocal
+            });
+          }
+        });
+
+        resolve(rows);
+      };
+
+      function cleanup() {
+        delete window[cbName];
+        if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+      }
+
+      scriptEl.onerror = function() {
+        cleanup();
+        reject(new Error('Koneksi ke spreadsheet gagal. Periksa ID Spreadsheet & izin akses link.'));
+      };
+
+      scriptEl.src = url;
+      document.body.appendChild(scriptEl);
+    });
+  }
+
+  function isBarisLengkap(item) {
+    return (
+      String(item.tglBayar || '').trim() !== '' &&
+      String(item.statusBayar || '').trim() !== '' &&
+      String(item.metodeBayar || '').trim() !== '' &&
+      String(item.tglSetor || '').trim() !== '' &&
+      String(item.noBuktiSetor || '').trim() !== '' &&
+      String(item.keterangan || '').trim() !== ''
+    );
+  }
+
+  function isSelesaiTotal(item) {
+    return isBarisLengkap(item) && Boolean(item.terverifikasi);
+  }
+
+  function hitungJumlahTerisi(item) {
+    const fields = [
+      item.tglBayar,
+      item.statusBayar,
+      item.metodeBayar,
+      item.tglSetor,
+      item.noBuktiSetor,
+      item.keterangan
+    ];
+    return fields.filter(v => String(v || '').trim() !== '').length;
+  }
+
+  function parseNominal(strNominal) {
+    const angkaBersih = String(strNominal || '0').replace(/[^\d-]/g, '');
+    return Number(angkaBersih) || 0;
+  }
+
+  function renderItemBelumVerifikasi(item, nomorUrut) {
+    return `
+      <div class="data-item">
+        <div class="data-top">
+          <span class="data-nama">${nomorUrut}. ${item.nama}</span>
+          <span class="badge-incomplete">Belum Verifikasi</span>
+        </div>
+        <div class="data-sub">
+          <div>Tanggal Kirim: ${item.tglKirim || '-'}</div>
+          <div>Jumlah Kirim: ${item.jmlKirim || '-'} · Harga Satuan: ${item.hargaSatuan || '-'} · Jumlah Bayar: ${item.jmlBayar || '-'}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderItemSudahLengkap(item, nomorUrut) {
+    const terisi = hitungJumlahTerisi(item);
+
+    return `
+      <div class="data-item clickable-complete" onclick="bukaModalDetailLengkap(${item.rowNumber})">
+        <div class="data-top">
+          <span class="data-nama">${nomorUrut}. ${item.nama}</span>
+          <span class="badge-complete">Sudah Lengkap</span>
+        </div>
+        <div class="data-sub">
+          <div>Tanggal Kirim: ${item.tglKirim || '-'}</div>
+          <div>Jumlah Kirim: ${item.jmlKirim || '-'} · Harga Satuan: ${item.hargaSatuan || '-'} · Jumlah Bayar: ${item.jmlBayar || '-'}</div>
+        </div>
+        <div class="data-bottom-row">
+          <div class="data-bottom-meta">
+            <span class="progress-tag">Kolom lanjutan terisi: ${terisi}/6</span>
+          </div>
+          <div class="item-bottom-actions" onclick="event.stopPropagation()">
+            <button type="button" class="edit-data-btn" onclick="bukaModalEditSemua(${item.rowNumber})" title="Edit Semua Data Tersimpan">Edit</button>
+            <button type="button" class="hapus-data-btn" onclick="bukaModalHapusLengkap(${item.rowNumber})" title="Hapus Data">Hapus Data</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderItemKartu(item, nomorUrut, badgeClass, badgeLabel) {
+    const terisi = hitungJumlahTerisi(item);
+    const infoSetor = String(item.noBuktiSetor || '').trim() ? ` · Kode Setor: ${item.noBuktiSetor}` : '';
+
+    return `
+      <div class="data-item">
+        <div class="data-top">
+          <span class="data-nama">${nomorUrut}. ${item.nama}</span>
+          <span class="${badgeClass}">${badgeLabel}</span>
+        </div>
+        <div class="data-sub">
+          <div>Tanggal Kirim: ${item.tglKirim || '-'}</div>
+          <div>Jumlah Kirim: ${item.jmlKirim || '-'} · Harga Satuan: ${item.hargaSatuan || '-'} · Jumlah Bayar: ${item.jmlBayar || '-'}</div>
+        </div>
+        <div class="data-bottom-row">
+          <div class="data-bottom-meta">
+            <span class="progress-tag">Kolom lanjutan terisi: ${terisi}/6${infoSetor}</span>
+          </div>
+          <div class="item-bottom-actions">
+            <button type="button" class="edit-data-btn" onclick="bukaModalEditPengiriman(${item.rowNumber})" title="Edit Data Tersimpan">Edit</button>
+            <button type="button" class="lanjut-form-btn" onclick="bukaModalEdit(${item.rowNumber})" title="Lanjutkan Form">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Lanjutkan form</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setFilterRiwayat(filterKey, btnEl) {
+    activeFilter = filterKey;
+    selectedSetoranCode = '';
+    document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
+    btnEl.classList.add('active');
+    renderRiwayat();
+  }
+
+  function pilihKodeSetoran(kode) {
+    selectedSetoranCode = kode;
+    renderRiwayat();
+  }
+
+  function renderRiwayat() {
+    const bodyEl = document.getElementById('bodyRiwayat');
+    const codeBtnsEl = document.getElementById('setoranCodeButtons');
+    const footerWrapEl = document.getElementById('verifikasiFooterWrap');
+
+    const aktifData = [...sheetData].reverse().filter(item => !isSelesaiTotal(item));
+
+    if (activeFilter === 'belum_verifikasi') {
+      const belumVerifList = aktifData.filter(item => isBarisLengkap(item) && !item.terverifikasi);
+      const kodeUnik = [...new Set(belumVerifList.map(x => String(x.noBuktiSetor || '').trim()).filter(Boolean))];
+
+      if (kodeUnik.length === 0) {
+        codeBtnsEl.style.display = 'none';
+        footerWrapEl.style.display = 'none';
+        bodyEl.innerHTML = '<div class="empty-msg">Tidak ada data yang menunggu verifikasi.</div>';
+        return;
+      }
+
+      if (!selectedSetoranCode || !kodeUnik.includes(selectedSetoranCode)) {
+        selectedSetoranCode = kodeUnik[0];
+      }
+
+      codeBtnsEl.style.display = 'flex';
+      codeBtnsEl.innerHTML = kodeUnik.map(kode => {
+        const isAct = kode === selectedSetoranCode ? 'active' : '';
+        return `<button type="button" class="setoran-code-btn ${isAct}" onclick="pilihKodeSetoran('${kode.replace(/'/g, "\\'")}')">${kode}</button>`;
+      }).join('');
+
+      const itemByKode = belumVerifList.filter(item => String(item.noBuktiSetor || '').trim() === selectedSetoranCode);
+      bodyEl.innerHTML = itemByKode.map((item, idx) => renderItemBelumVerifikasi(item, idx + 1)).join('');
+
+      const tanggalSetorUnik = [...new Set(itemByKode.map(x => String(x.tglSetor || '').trim()).filter(Boolean))];
+      const tampilanTglSetor = tanggalSetorUnik.length > 0 ? tanggalSetorUnik.join(', ') : '-';
+      const totalNominal = itemByKode.reduce((sum, item) => sum + parseNominal(item.jmlBayar), 0);
+
+      footerWrapEl.style.display = 'block';
+      footerWrapEl.innerHTML = `
+        <div class="verifikasi-footer">
+          <div class="total-bayar-card">
+            <div class="total-bayar-sub-row">
+              <span class="total-bayar-sub-label">Tanggal Setor</span>
+              <span class="total-bayar-sub-val">${tampilanTglSetor}</span>
+            </div>
+            <div class="total-bayar-sub-row">
+              <span class="total-bayar-sub-label">Kode Setor</span>
+              <span class="total-bayar-sub-val">${selectedSetoranCode}</span>
+            </div>
+            <div class="total-bayar-main-row">
+              <span>Total Jumlah Bayar</span>
+              <span class="total-bayar-nominal">${totalNominal.toLocaleString('id-ID')}</span>
+            </div>
+          </div>
+          <button type="button" class="verifikasi-btn" id="btnVerifikasiSetoran" onclick="verifikasiKodeSetoran()">Verifikasi</button>
+        </div>
+      `;
+      return;
+    }
+
+    codeBtnsEl.style.display = 'none';
+    footerWrapEl.style.display = 'none';
+
+    if (activeFilter === 'sudah_lengkap') {
+      const sudahLengkapList = aktifData.filter(item => isBarisLengkap(item));
+      if (sudahLengkapList.length === 0) {
+        bodyEl.innerHTML = '<div class="empty-msg">Tidak ada data sudah lengkap yang belum diverifikasi.</div>';
+        return;
+      }
+      bodyEl.innerHTML = sudahLengkapList.map((item, idx) => renderItemSudahLengkap(item, idx + 1)).join('');
+      return;
+    }
+
+    const belumLengkapList = aktifData.filter(item => !isBarisLengkap(item));
+    if (belumLengkapList.length === 0) {
+      bodyEl.innerHTML = '<div class="empty-msg">Tidak ada data yang belum lengkap.</div>';
+      return;
+    }
+    bodyEl.innerHTML = belumLengkapList.map((item, idx) => renderItemKartu(item, idx + 1, 'badge-incomplete', 'Belum Lengkap')).join('');
+  }
+
+  async function muatUlangRiwayat(showLoading = true) {
+    const bodyEl = document.getElementById('bodyRiwayat');
+    if (showLoading) {
+      bodyEl.innerHTML = '<div class="empty-msg">Memuat data...</div>';
+    }
+    try {
+      sheetData = await ambilDataSpreadsheet();
+      renderRiwayat();
+    } catch (err) {
+      bodyEl.innerHTML = `<div class="empty-msg" style="color:var(--danger);">${err.message}</div>`;
+    }
+  }
+
+  async function toggleKartuRiwayat() {
+    const card = document.getElementById('cardRiwayat');
+    if (card.classList.contains('open')) {
+      card.classList.remove('open');
+      return;
+    }
+    card.classList.add('open');
+    await muatUlangRiwayat(true);
+  }
+
+  function bukaModalDetailLengkap(rowNumber) {
+    const item = sheetData.find(x => Number(x.rowNumber) === Number(rowNumber));
+    if (!item) return;
+
+    const rowsHtml = [
+      ['Nama Pangkalan', item.nama || '-'],
+      ['Tanggal Kirim', item.tglKirim || '-'],
+      ['Jumlah Kirim', item.jmlKirim || '-'],
+      ['Harga Satuan', item.hargaSatuan || '-'],
+      ['Jumlah Bayar', item.jmlBayar || '-'],
+      ['Tanggal Bayar', item.tglBayar || '-'],
+      ['Status Bayar', item.statusBayar || '-'],
+      ['Metode Bayar', item.metodeBayar || '-'],
+      ['Tanggal Setor', item.tglSetor || '-'],
+      ['No Bukti Setor', item.noBuktiSetor || '-'],
+      ['Keterangan', item.keterangan || '-']
+    ].map(([label, val]) => `
+      <div class="detail-row">
+        <span class="detail-label">${label}</span>
+        <span class="detail-val">${val}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('detailLengkapBody').innerHTML = rowsHtml;
+
+    const btnEdit = document.getElementById('btnDariDetailKeEdit');
+    btnEdit.onclick = function() {
+      tutupModalDetailLengkap();
+      bukaModalEditSemua(item.rowNumber);
+    };
+
+    document.getElementById('detailLengkapModal').classList.add('show');
+  }
+
+  function tutupModalDetailLengkap() {
+    document.getElementById('detailLengkapModal').classList.remove('show');
+  }
+
+  function bukaModalHapusLengkap(rowNumber) {
+    const item = sheetData.find(x => Number(x.rowNumber) === Number(rowNumber));
+    if (!item) return;
+
+    deletingRowNumber = Number(rowNumber);
+    document.getElementById('hapusLengkapDesc').innerText =
+      `Hapus data "${item.nama}" (Tgl Kirim: ${item.tglKirim || '-'}, Jumlah Bayar: ${item.jmlBayar || '-'}) dari Spreadsheet?`;
+    document.getElementById('hapusLengkapModal').classList.add('show');
+  }
+
+  function tutupModalHapusLengkap() {
+    document.getElementById('hapusLengkapModal').classList.remove('show');
+    deletingRowNumber = null;
+  }
+
+  function eksekusiHapusDataLengkap() {
+    if (!deletingRowNumber) return;
+
+    const targetRow = deletingRowNumber;
+    const btn = document.getElementById('btnKonfirmasiHapusLengkap');
+    btn.disabled = true;
+    btn.innerText = 'Menghapus...';
+
+    const formData = new FormData();
+    formData.append('action', 'delete_row');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('rowNumber', String(targetRow));
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        sheetData = sheetData
+          .filter(x => Number(x.rowNumber) !== Number(targetRow))
+          .map((item, idx) => ({
+            ...item,
+            no: String(idx + 1),
+            rowNumber: idx + 2
+          }));
+        tutupModalHapusLengkap();
+        renderRiwayat();
+        tampilkanNotifPopup(true, 'Data Terhapus', 'Data berhasil dihapus dari Spreadsheet.');
+      } else {
+        throw new Error(data.message || 'Gagal menghapus data.');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Menghapus', error.message);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.innerText = 'Hapus Data';
+    });
+  }
+
+  function pilihSemuaNama(nama) {
+    document.getElementById('semuaNama').value = nama;
+    document.getElementById('semuaNamaButtons').classList.add('hidden');
+    toggleClearBtn('semuaNama', 'clearSemuaNama');
+  }
+
+  function onSemuaNamaChange() {
+    const val = document.getElementById('semuaNama').value.trim();
+    document.getElementById('semuaNamaButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('semuaNama', 'clearSemuaNama');
+  }
+
+  function clearSemuaNama() {
+    document.getElementById('semuaNama').value = '';
+    document.getElementById('semuaNamaButtons').classList.remove('hidden');
+    toggleClearBtn('semuaNama', 'clearSemuaNama');
+    document.getElementById('semuaNama').focus();
+  }
+
+  function pilihSemuaHarga(harga) {
+    document.getElementById('semuaHarga').value = harga;
+    document.getElementById('semuaHargaButtons').classList.add('hidden');
+    toggleClearBtn('semuaHarga', 'clearSemuaHarga');
+  }
+
+  function onSemuaHargaChange() {
+    const val = document.getElementById('semuaHarga').value.trim();
+    document.getElementById('semuaHargaButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('semuaHarga', 'clearSemuaHarga');
+  }
+
+  function clearSemuaHarga() {
+    document.getElementById('semuaHarga').value = '';
+    document.getElementById('semuaHargaButtons').classList.remove('hidden');
+    toggleClearBtn('semuaHarga', 'clearSemuaHarga');
+    document.getElementById('semuaHarga').focus();
+  }
+
+  function bukaModalEditSemua(rowNumber) {
+    const item = sheetData.find(x => Number(x.rowNumber) === Number(rowNumber));
+    if (!item) return;
+
+    editingSemuaRow = Number(rowNumber);
+    const angkaJumlah = String(item.jmlKirim || '').replace(/[^\d]/g, '');
+    const angkaHarga = String(item.hargaSatuan || '').replace(/[^\d]/g, '');
+
+    document.getElementById('semuaNama').value = item.nama || '';
+    document.getElementById('semuaTglKirim').value = item.tglKirim || '';
+    document.getElementById('semuaJumlah').value = angkaJumlah;
+    document.getElementById('semuaHarga').value = angkaHarga;
+
+    document.getElementById('semuaTglBayar').value = item.tglBayar || '';
+    document.getElementById('semuaStatus').value = item.statusBayar || '';
+    document.getElementById('semuaMetode').value = item.metodeBayar || '';
+    document.getElementById('semuaTglSetor').value = item.tglSetor || '';
+    document.getElementById('semuaBukti').value = item.noBuktiSetor || '';
+    document.getElementById('semuaKeterangan').value = item.keterangan || '';
+
+    onSemuaNamaChange();
+    onSemuaHargaChange();
+    toggleClearBtn('semuaTglKirim', 'clearSemuaTglKirim');
+    toggleClearBtn('semuaTglBayar', 'clearSemuaTglBayar');
+    toggleClearBtn('semuaTglSetor', 'clearSemuaTglSetor');
+    toggleClearBtn('semuaJumlah', 'clearSemuaJumlah');
+    toggleClearBtn('semuaBukti', 'clearSemuaBukti');
+    onEditChoiceInput('semuaStatus', 'btnSemuaStatus', 'clearSemuaStatus');
+    onEditChoiceInput('semuaMetode', 'btnSemuaMetode', 'clearSemuaMetode');
+    onEditChoiceInput('semuaKeterangan', 'btnSemuaKeterangan', 'clearSemuaKet');
+
+    document.getElementById('editSemuaModal').classList.add('show');
+  }
+
+  function tutupModalEditSemua() {
+    document.getElementById('editSemuaModal').classList.remove('show');
+    editingSemuaRow = null;
+  }
+
+  function simpanEditSemuaKeSpreadsheet() {
+    if (!editingSemuaRow) return;
+
+    const targetRow = editingSemuaRow;
+    const namaBaru = document.getElementById('semuaNama').value.trim();
+    const tglKirimBaru = document.getElementById('semuaTglKirim').value.trim();
+    const jumlahBaru = document.getElementById('semuaJumlah').value.trim();
+    const hargaBaru = document.getElementById('semuaHarga').value.trim();
+    const tglBayarBaru = document.getElementById('semuaTglBayar').value.trim();
+    const statusBaru = document.getElementById('semuaStatus').value.trim();
+    const metodeBaru = document.getElementById('semuaMetode').value.trim();
+    const tglSetorBaru = document.getElementById('semuaTglSetor').value.trim();
+    const buktiBaru = document.getElementById('semuaBukti').value.trim();
+    const ketBaru = document.getElementById('semuaKeterangan').value.trim();
+
+    if (!namaBaru || !tglKirimBaru || !jumlahBaru || !hargaBaru) {
+      tampilkanNotifPopup(false, 'Data Belum Lengkap', 'Pastikan Nama Pangkalan, Tanggal Kirim, Jumlah Kirim, dan Harga Satuan terisi.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSimpanEditSemua');
+    btn.disabled = true;
+    btn.innerText = 'Menyimpan...';
+
+    const formData = new FormData();
+    formData.append('action', 'update_all');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('rowNumber', String(targetRow));
+    formData.append('namaPangkalan', namaBaru);
+    formData.append('tanggalKirim', tglKirimBaru);
+    formData.append('jumlahKirim', jumlahBaru);
+    formData.append('hargaSatuan', hargaBaru);
+    formData.append('tanggalBayar', tglBayarBaru);
+    formData.append('statusBayar', statusBaru);
+    formData.append('metodeBayar', metodeBaru);
+    formData.append('tanggalSetor', tglSetorBaru);
+    formData.append('noBuktiSetor', buktiBaru);
+    formData.append('keterangan', ketBaru);
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        const idx = sheetData.findIndex(x => Number(x.rowNumber) === Number(targetRow));
+        if (idx !== -1) {
+          const totalBayarHitung = (Number(jumlahBaru) || 0) * (Number(hargaBaru) || 0);
+          sheetData[idx].nama = namaBaru;
+          sheetData[idx].tglKirim = tglKirimBaru;
+          sheetData[idx].jmlKirim = jumlahBaru;
+          sheetData[idx].hargaSatuan = Number(hargaBaru).toLocaleString('id-ID');
+          if (totalBayarHitung > 0) {
+            sheetData[idx].jmlBayar = totalBayarHitung.toLocaleString('id-ID');
+          }
+          sheetData[idx].tglBayar = tglBayarBaru;
+          sheetData[idx].statusBayar = statusBaru;
+          sheetData[idx].metodeBayar = metodeBaru;
+          sheetData[idx].tglSetor = tglSetorBaru;
+          sheetData[idx].noBuktiSetor = buktiBaru;
+          sheetData[idx].keterangan = ketBaru;
+        }
+        tutupModalEditSemua();
+        renderRiwayat();
+        tampilkanNotifPopup(true, 'Perubahan Tersimpan', 'Semua perubahan data berhasil disimpan ke Spreadsheet.');
+      } else {
+        throw new Error(data.message || 'Gagal memperbarui data.');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Menyimpan', error.message);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.innerText = 'Simpan Semua';
+    });
+  }
+
+  function pilihEditAwalNama(nama) {
+    document.getElementById('editAwalNama').value = nama;
+    document.getElementById('editAwalNamaButtons').classList.add('hidden');
+    toggleClearBtn('editAwalNama', 'clearEditAwalNama');
+  }
+
+  function onEditAwalNamaChange() {
+    const val = document.getElementById('editAwalNama').value.trim();
+    document.getElementById('editAwalNamaButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('editAwalNama', 'clearEditAwalNama');
+  }
+
+  function clearEditAwalNama() {
+    document.getElementById('editAwalNama').value = '';
+    document.getElementById('editAwalNamaButtons').classList.remove('hidden');
+    toggleClearBtn('editAwalNama', 'clearEditAwalNama');
+    document.getElementById('editAwalNama').focus();
+  }
+
+  function pilihEditAwalHarga(harga) {
+    document.getElementById('editAwalHarga').value = harga;
+    document.getElementById('editAwalHargaButtons').classList.add('hidden');
+    toggleClearBtn('editAwalHarga', 'clearEditAwalHarga');
+  }
+
+  function onEditAwalHargaChange() {
+    const val = document.getElementById('editAwalHarga').value.trim();
+    document.getElementById('editAwalHargaButtons').classList.toggle('hidden', val.length > 0);
+    toggleClearBtn('editAwalHarga', 'clearEditAwalHarga');
+  }
+
+  function clearEditAwalHarga() {
+    document.getElementById('editAwalHarga').value = '';
+    document.getElementById('editAwalHargaButtons').classList.remove('hidden');
+    toggleClearBtn('editAwalHarga', 'clearEditAwalHarga');
+    document.getElementById('editAwalHarga').focus();
+  }
+
+  function bukaModalEditPengiriman(rowNumber) {
+    const item = sheetData.find(x => Number(x.rowNumber) === Number(rowNumber));
+    if (!item) return;
+
+    editingPengirimanRow = Number(rowNumber);
+    const angkaJumlah = String(item.jmlKirim || '').replace(/[^\d]/g, '');
+    const angkaHarga = String(item.hargaSatuan || '').replace(/[^\d]/g, '');
+
+    document.getElementById('editAwalNama').value = item.nama || '';
+    document.getElementById('editAwalTgl').value = item.tglKirim || '';
+    document.getElementById('editAwalJumlah').value = angkaJumlah;
+    document.getElementById('editAwalHarga').value = angkaHarga;
+
+    onEditAwalNamaChange();
+    onEditAwalHargaChange();
+    toggleClearBtn('editAwalTgl', 'clearEditAwalTgl');
+    toggleClearBtn('editAwalJumlah', 'clearEditAwalJumlah');
+
+    document.getElementById('editPengirimanModal').classList.add('show');
+  }
+
+  function tutupModalEditPengiriman() {
+    document.getElementById('editPengirimanModal').classList.remove('show');
+    editingPengirimanRow = null;
+  }
+
+  function simpanEditPengirimanKeSpreadsheet() {
+    if (!editingPengirimanRow) return;
+
+    const targetRow = editingPengirimanRow;
+    const namaBaru = document.getElementById('editAwalNama').value.trim();
+    const tglBaru = document.getElementById('editAwalTgl').value.trim();
+    const jumlahBaru = document.getElementById('editAwalJumlah').value.trim();
+    const hargaBaru = document.getElementById('editAwalHarga').value.trim();
+
+    if (!namaBaru || !tglBaru || !jumlahBaru || !hargaBaru) {
+      tampilkanNotifPopup(false, 'Data Belum Lengkap', 'Pastikan Nama Pangkalan, Tanggal Kirim, Jumlah Kirim, dan Harga Satuan terisi.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSimpanEditPengiriman');
+    btn.disabled = true;
+    btn.innerText = 'Menyimpan...';
+
+    const formData = new FormData();
+    formData.append('action', 'update_pengiriman');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('rowNumber', String(targetRow));
+    formData.append('namaPangkalan', namaBaru);
+    formData.append('tanggalKirim', tglBaru);
+    formData.append('jumlahKirim', jumlahBaru);
+    formData.append('hargaSatuan', hargaBaru);
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        const idx = sheetData.findIndex(x => Number(x.rowNumber) === Number(targetRow));
+        if (idx !== -1) {
+          const totalBayarHitung = (Number(jumlahBaru) || 0) * (Number(hargaBaru) || 0);
+          sheetData[idx].nama = namaBaru;
+          sheetData[idx].tglKirim = tglBaru;
+          sheetData[idx].jmlKirim = jumlahBaru;
+          sheetData[idx].hargaSatuan = Number(hargaBaru).toLocaleString('id-ID');
+          if (totalBayarHitung > 0) {
+            sheetData[idx].jmlBayar = totalBayarHitung.toLocaleString('id-ID');
+          }
+        }
+        tutupModalEditPengiriman();
+        renderRiwayat();
+        tampilkanNotifPopup(true, 'Data Tersimpan', 'Data pengiriman berhasil diperbarui di Spreadsheet.');
+      } else {
+        throw new Error(data.message || 'Gagal memperbarui data pengiriman.');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Menyimpan', error.message);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.innerText = 'Simpan Data';
+    });
+  }
+
+  function pilihEditChoice(inputId, groupId, clearId, value) {
+    document.getElementById(inputId).value = value;
+    document.getElementById(groupId).classList.add('hidden');
+    toggleClearBtn(inputId, clearId);
+  }
+
+  function onEditChoiceInput(inputId, groupId, clearId) {
+    const val = document.getElementById(inputId).value.trim();
+    document.getElementById(groupId).classList.toggle('hidden', val.length > 0);
+    toggleClearBtn(inputId, clearId);
+  }
+
+  function clearEditChoice(inputId, groupId, clearId) {
+    document.getElementById(inputId).value = '';
+    document.getElementById(groupId).classList.remove('hidden');
+    toggleClearBtn(inputId, clearId);
+    document.getElementById(inputId).focus();
+  }
+
+  function bukaModalEdit(rowNumber) {
+    const item = sheetData.find(x => Number(x.rowNumber) === Number(rowNumber));
+    if (!item) return;
+
+    editingRowNumber = Number(rowNumber);
+    document.getElementById('editReadonlyInfo').innerHTML = `
+      <strong>${item.nama}</strong> · Tgl Kirim: ${item.tglKirim || '-'}<br>
+      Jumlah Kirim: ${item.jmlKirim || '-'} · Harga Satuan: ${item.hargaSatuan || '-'} · Jumlah Bayar: <strong>${item.jmlBayar || '-'}</strong>
+    `;
+
+    document.getElementById('editTglBayar').value = item.tglBayar || '';
+    document.getElementById('editStatusBayar').value = item.statusBayar || '';
+    document.getElementById('editMetodeBayar').value = item.metodeBayar || '';
+    document.getElementById('editTglSetor').value = item.tglSetor || '';
+    document.getElementById('editNoBukti').value = item.noBuktiSetor || '';
+    document.getElementById('editKeterangan').value = item.keterangan || '';
+
+    toggleClearBtn('editTglBayar', 'clearEditTglBayar');
+    toggleClearBtn('editTglSetor', 'clearEditTglSetor');
+    onEditChoiceInput('editStatusBayar', 'btnGroupStatus', 'clearEditStatus');
+    onEditChoiceInput('editMetodeBayar', 'btnGroupMetode', 'clearEditMetode');
+    onEditChoiceInput('editKeterangan', 'btnGroupKeterangan', 'clearEditKet');
+    toggleClearBtn('editNoBukti', 'clearEditBukti');
+
+    document.getElementById('editModal').classList.add('show');
+  }
+
+  function tutupModalEdit() {
+    document.getElementById('editModal').classList.remove('show');
+    editingRowNumber = null;
+  }
+
+  function tampilkanNotifPopup(isSuccess, title, desc) {
+    const iconEl = document.getElementById('popupIcon');
+    const titleEl = document.getElementById('popupTitle');
+    const descEl = document.getElementById('popupDesc');
+    const okBtn = document.getElementById('popupOkBtn');
+
+    if (isSuccess) {
+      iconEl.innerHTML = `
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="16 9 10.5 14.5 8 12"></polyline>
+        </svg>
+      `;
+      okBtn.classList.remove('error');
+    } else {
+      iconEl.innerHTML = `
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      `;
+      okBtn.classList.add('error');
+    }
+
+    titleEl.innerText = title;
+    descEl.innerText = desc;
+    document.getElementById('notifModal').classList.add('show');
+  }
+
+  function tutupNotifPopup() {
+    document.getElementById('notifModal').classList.remove('show');
+  }
+
+  document.getElementById('pengirimanForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    kirimKeSpreadsheet();
+  });
+
+  function kirimKeSpreadsheet() {
+    const submitBtn = document.getElementById('submitBtn');
+    const isoTanggal = document.getElementById('kalenderPicker').value || toIsoDateString(new Date());
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Menyimpan...';
+
+    const formData = new FormData();
+    formData.append('action', 'create');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('namaPangkalan', document.getElementById('namaPangkalan').value.trim());
+    formData.append('tanggalKirim', isoTanggal);
+    formData.append('jumlahKirim', document.getElementById('jumlahKirim').value.trim());
+    formData.append('hargaSatuan', document.getElementById('hargaSatuan').value.trim());
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        resetSemuaForm();
+        const infoBaris = data.row ? ` pada baris ke-${data.row}.` : '.';
+        tampilkanNotifPopup(true, 'Data Terkirim', `Data berhasil disimpan${infoBaris}`);
+      } else {
+        throw new Error(data.message || 'Terjadi kesalahan');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Mengirim', error.message);
+    })
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'Kirim Data';
+    });
+  }
+
+  function simpanEditKeSpreadsheet() {
+    if (!editingRowNumber) return;
+
+    const targetRow = editingRowNumber;
+    const tglBayarBaru = document.getElementById('editTglBayar').value.trim();
+    const statusBaru = document.getElementById('editStatusBayar').value.trim();
+    const metodeBaru = document.getElementById('editMetodeBayar').value.trim();
+    const tglSetorBaru = document.getElementById('editTglSetor').value.trim();
+    const buktiBaru = document.getElementById('editNoBukti').value.trim();
+    const ketBaru = document.getElementById('editKeterangan').value.trim();
+
+    const btn = document.getElementById('btnSimpanEdit');
+    btn.disabled = true;
+    btn.innerText = 'Menyimpan...';
+
+    const formData = new FormData();
+    formData.append('action', 'update');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('rowNumber', String(targetRow));
+    formData.append('tanggalBayar', tglBayarBaru);
+    formData.append('statusBayar', statusBaru);
+    formData.append('metodeBayar', metodeBaru);
+    formData.append('tanggalSetor', tglSetorBaru);
+    formData.append('noBuktiSetor', buktiBaru);
+    formData.append('keterangan', ketBaru);
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        const idx = sheetData.findIndex(x => Number(x.rowNumber) === Number(targetRow));
+        if (idx !== -1) {
+          sheetData[idx].tglBayar = tglBayarBaru;
+          sheetData[idx].statusBayar = statusBaru;
+          sheetData[idx].metodeBayar = metodeBaru;
+          sheetData[idx].tglSetor = tglSetorBaru;
+          sheetData[idx].noBuktiSetor = buktiBaru;
+          sheetData[idx].keterangan = ketBaru;
+        }
+        tutupModalEdit();
+        renderRiwayat();
+        tampilkanNotifPopup(true, 'Perubahan Tersimpan', 'Data lanjutan berhasil diperbarui di Spreadsheet.');
+      } else {
+        throw new Error(data.message || 'Gagal memperbarui data.');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Menyimpan', error.message);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.innerText = 'Simpan Perubahan';
+    });
+  }
+
+  function verifikasiKodeSetoran() {
+    if (!selectedSetoranCode) return;
+
+    const btn = document.getElementById('btnVerifikasiSetoran');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Memverifikasi...';
+    }
+
+    const kodeSelesai = selectedSetoranCode;
+    const itemTerverifikasi = sheetData.filter(
+      item => isBarisLengkap(item) && String(item.noBuktiSetor || '').trim() === kodeSelesai
+    );
+
+    const formData = new FormData();
+    formData.append('action', 'verify_setoran');
+    formData.append('sheetName', SHEET_NAME);
+    formData.append('noBuktiSetor', kodeSelesai);
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(async data => {
+      if (data.status === 'success' || data.status === 'ok') {
+        itemTerverifikasi.forEach(item => {
+          const verifiedKey = `verified_${SPREADSHEET_ID}_${item.rowNumber}_${kodeSelesai}`;
+          localStorage.setItem(verifiedKey, 'true');
+        });
+        selectedSetoranCode = '';
+        await muatUlangRiwayat(false);
+        tampilkanNotifPopup(
+          true,
+          'Terverifikasi',
+          `Kode setor "${kodeSelesai}" sudah diverifikasi, hilang dari tampilan web, dan baris di Spreadsheet berwarna hijau.`
+        );
+      } else {
+        throw new Error(data.message || 'Gagal verifikasi.');
+      }
+    })
+    .catch(error => {
+      tampilkanNotifPopup(false, 'Gagal Verifikasi', error.message);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = 'Verifikasi';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
