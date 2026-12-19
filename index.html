@@ -605,21 +605,43 @@
     }
 
     /* Tabel Rincian */
+    .detail-table-wrap {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+    }
+
     .detail-table {
       width: 100%;
       border-collapse: collapse;
+      border-spacing: 0;
       font-size: 12px;
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
     }
 
     .detail-table td {
       padding: 6px 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       vertical-align: top;
       line-height: 1.4;
+    }
+
+    .detail-table tr:first-child td {
+      border-top: none;
+    }
+
+    .detail-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .detail-table td:first-child {
+      border-left: none;
+    }
+
+    .detail-table td:last-child {
+      border-right: none;
     }
 
     .detail-table td.dt-label {
@@ -1593,38 +1615,40 @@
       const qtyVal = item.jumlahKirim !== '' && item.jumlahKirim !== undefined ? item.jumlahKirim : 0;
 
       return `
-        <table class="detail-table">
-          <tbody>
-            <tr>
-              <td class="dt-label">Tgl Kirim</td>
-              <td class="dt-val">${escapeHtml(tglKirimIndo)}</td>
-            </tr>
-            <tr>
-              <td class="dt-label">Rincian</td>
-              <td class="dt-val">${escapeHtml(String(qtyVal))} × ${formatRp(item.hargaSatuan)} = <strong>${formatRp(item.jumlahBayar)}</strong></td>
-            </tr>
-            <tr>
-              <td class="dt-label">Tgl Bayar</td>
-              <td class="dt-val">${escapeHtml(tglBayarIndo)}</td>
-            </tr>
-            <tr>
-              <td class="dt-label">Bayar</td>
-              <td class="dt-val">${escapeHtml(item.statusBayar || '-')} (${escapeHtml(item.metodeBayar || '-')})</td>
-            </tr>
-            <tr>
-              <td class="dt-label">Tgl Setor</td>
-              <td class="dt-val">${escapeHtml(tglSetorIndo)}</td>
-            </tr>
-            <tr>
-              <td class="dt-label">No Bukti</td>
-              <td class="dt-val"><strong>${escapeHtml(item.noBuktiSetor || '-')}</strong></td>
-            </tr>
-            <tr>
-              <td class="dt-label">Keterangan</td>
-              <td class="dt-val">${escapeHtml(item.keterangan || '-')}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="detail-table-wrap">
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td class="dt-label">Tgl Kirim</td>
+                <td class="dt-val">${escapeHtml(tglKirimIndo)}</td>
+              </tr>
+              <tr>
+                <td class="dt-label">Rincian</td>
+                <td class="dt-val">${escapeHtml(String(qtyVal))} × ${formatRp(item.hargaSatuan)} = <strong>${formatRp(item.jumlahBayar)}</strong></td>
+              </tr>
+              <tr>
+                <td class="dt-label">Tgl Bayar</td>
+                <td class="dt-val">${escapeHtml(tglBayarIndo)}</td>
+              </tr>
+              <tr>
+                <td class="dt-label">Bayar</td>
+                <td class="dt-val">${escapeHtml(item.statusBayar || '-')} (${escapeHtml(item.metodeBayar || '-')})</td>
+              </tr>
+              <tr>
+                <td class="dt-label">Tgl Setor</td>
+                <td class="dt-val">${escapeHtml(tglSetorIndo)}</td>
+              </tr>
+              <tr>
+                <td class="dt-label">No Bukti</td>
+                <td class="dt-val"><strong>${escapeHtml(item.noBuktiSetor || '-')}</strong></td>
+              </tr>
+              <tr>
+                <td class="dt-label">Keterangan</td>
+                <td class="dt-val">${escapeHtml(item.keterangan || '-')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
