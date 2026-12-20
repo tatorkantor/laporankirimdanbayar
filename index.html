@@ -990,11 +990,11 @@
           <div class="form-group">
             <label for="s1_harga">D. Harga Satuan</label>
             <div class="input-box">
-              <input type="number" id="s1_harga" min="1" placeholder="Pilih isian atau isi manual" oninput="updateCalcS1(); onStep1Input(); toggleClear(this)" onblur="checkRequired(this)" />
+              <input type="text" inputmode="numeric" id="s1_harga" placeholder="Pilih isian atau isi manual" oninput="formatRibuanInput(this); updateCalcS1(); onStep1Input(); toggleClear(this)" onblur="checkRequired(this)" />
               <button type="button" class="btn-clear-x" onclick="clearField('s1_harga', 'q_harga', true)">×</button>
             </div>
             <div class="quick-options" id="q_harga">
-              <button type="button" class="q-btn" onclick="selectQuick('s1_harga', '16000', 'q_harga', true)">16.000</button>
+              <button type="button" class="q-btn" onclick="selectQuick('s1_harga', '16.000', 'q_harga', true)">16.000</button>
             </div>
           </div>
 
@@ -1280,6 +1280,17 @@
       return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
     }
 
+    function formatRibuanInput(el) {
+      if (!el || el.readOnly) return;
+      const digits = String(el.value || '').replace(/\D/g, '');
+      el.value = digits ? Number(digits).toLocaleString('id-ID') : '';
+    }
+
+    function getAngkaMurni(el) {
+      if (!el) return 0;
+      return Number(String(el.value || '').replace(/\D/g, '') || 0);
+    }
+
     function toggleDetailCollapse(key) {
       const wrap = document.getElementById('detail_wrap_' + key);
       const bar = document.getElementById('detail_bar_' + key);
@@ -1332,6 +1343,9 @@
       const inp = document.getElementById(inputId);
       const grp = document.getElementById(groupId);
       inp.value = val;
+      if (inp.hasAttribute('inputmode')) {
+        formatRibuanInput(inp);
+      }
       if (grp) {
         grp.classList.add('all-hidden');
         grp.querySelectorAll('.q-btn').forEach(btn => btn.classList.remove('selected'));
@@ -1365,7 +1379,7 @@
 
     function updateCalcS1() {
       const j = Number(document.getElementById('s1_jml').value || 0);
-      const h = Number(document.getElementById('s1_harga').value || 0);
+      const h = getAngkaMurni(document.getElementById('s1_harga'));
       const calcEl = document.getElementById('s1_jumlahBayar');
       if (calcEl) calcEl.value = formatRp(j * h);
     }
@@ -1375,7 +1389,7 @@
       const hEl = document.getElementById('m_harga');
       const calcEl = document.getElementById('m_jumlahBayar');
       if (!jEl || !hEl || !calcEl) return;
-      const total = Number(jEl.value || 0) * Number(hEl.value || 0);
+      const total = Number(jEl.value || 0) * getAngkaMurni(hEl);
       calcEl.value = formatRp(total);
     }
 
@@ -1430,11 +1444,12 @@
       const tValEl = document.getElementById('s1_tgl');
       const jEl = document.getElementById('s1_jml');
       const hEl = document.getElementById('s1_harga');
+      const hargaMurni = getAngkaMurni(hEl);
 
       const errP = !pEl.value.trim();
       const errT = !tValEl.value.trim();
       const errJ = !jEl.value.trim() || Number(jEl.value) <= 0;
-      const errH = !hEl.value.trim() || Number(hEl.value) <= 0;
+      const errH = !hEl.value.trim() || hargaMurni <= 0;
 
       markFieldError(pEl, errP);
       markFieldError(tDispEl, errT);
@@ -1453,7 +1468,7 @@
           namaPangkalan: pEl.value.trim(),
           tanggalKirim: tValEl.value.trim(),
           jumlahKirim: Number(jEl.value),
-          hargaSatuan: Number(hEl.value),
+          hargaSatuan: hargaMurni,
           keterangan: document.getElementById('s1_ket').value.trim()
         });
 
@@ -1937,8 +1952,7 @@
       const sisaEl = document.getElementById('m_sisaText');
       if (!nomEl || !sisaEl) return;
       const total = Number(editingTx.jumlahBayar || 0);
-      const rawDigits = String(nomEl.value || '').replace(/\D/g, '');
-      const bayar = isModalReadOnly ? total : Number(rawDigits || 0);
+      const bayar = isModalReadOnly ? total : getAngkaMurni(nomEl);
       const sisa = Math.max(total - bayar, 0);
       sisaEl.textContent = 'Sisa Tagihan: ' + formatRp(sisa);
     }
@@ -1962,6 +1976,7 @@
       if (formType === 'pengiriman') {
         const isSisa = isSisaTagihanItem(tx) && Number(tx.jumlahKirim || 0) === 0;
         const initCalc = Number(tx.jumlahKirim || 0) * Number(tx.hargaSatuan || 0);
+        const hargaDisplay = tx.hargaSatuan ? Number(tx.hargaSatuan).toLocaleString('id-ID') : '';
         body.innerHTML = `
           <form novalidate onsubmit="saveModalPengiriman(event)">
             <div class="form-group">
@@ -2000,11 +2015,11 @@
             <div class="form-group">
               <label>D. Harga Satuan</label>
               <div class="input-box">
-                <input type="number" id="m_harga" min="1" value="${tx.hargaSatuan || ''}" ${roAttr} placeholder="Pilih isian atau isi manual" oninput="updateCalcModalS1(); toggleClear(this); syncModalQuickState('m_harga', 'mq_harga')" onblur="checkRequired(this)" />
+                <input type="text" inputmode="numeric" id="m_harga" value="${escapeHtml(hargaDisplay)}" ${roAttr} placeholder="Pilih isian atau isi manual" oninput="formatRibuanInput(this); updateCalcModalS1(); toggleClear(this); syncModalQuickState('m_harga', 'mq_harga')" onblur="checkRequired(this)" />
                 <button type="button" class="btn-clear-x" onclick="clearField('m_harga', 'mq_harga')">×</button>
               </div>
               <div class="quick-options" id="mq_harga">
-                <button type="button" class="q-btn" onclick="selectQuick('m_harga', '16000', 'mq_harga')">16.000</button>
+                <button type="button" class="q-btn" onclick="selectQuick('m_harga', '16.000', 'mq_harga')">16.000</button>
               </div>
             </div>
 
@@ -2029,13 +2044,12 @@
         syncModalQuickState('m_pangkalan', 'mq_pangkalan');
         syncModalQuickState('m_harga', 'mq_harga');
       } else if (formType === 'pembayaran') {
-        const isSisa = isSisaTagihanItem(tx);
         const rawStatus = String(tx.statusBayar || '').trim();
         const initialStatusBayar = rawStatus.toLowerCase() === 'belum bayar' ? '' : rawStatus;
         const roSummary = isModalReadOnly ? getCicilanSummaryForReadOnly(tx) : null;
         const partialInputAttr = isModalReadOnly
           ? `type="text" readonly value="${escapeHtml(formatRp(roSummary.nominalDibayar))}"`
-          : `type="number" min="1" placeholder="Isi nominal yg dibayar" oninput="toggleClear(this); updatePartialPayCalc()"`;
+          : `type="text" inputmode="numeric" placeholder="Isi nominal yg dibayar" oninput="formatRibuanInput(this); toggleClear(this); updatePartialPayCalc()"`;
 
         body.innerHTML = `
           <form novalidate onsubmit="saveModalPembayaran(event)">
@@ -2146,11 +2160,12 @@
       const tValEl = document.getElementById('m_tglKirim');
       const jEl = document.getElementById('m_jml');
       const hEl = document.getElementById('m_harga');
+      const hargaMurni = getAngkaMurni(hEl);
 
       const errP = !pEl.value.trim();
       const errT = !tValEl.value.trim();
       const errJ = !jEl.value.trim() || (isSisa ? Number(jEl.value) < 0 : Number(jEl.value) <= 0);
-      const errH = !hEl.value.trim() || Number(hEl.value) <= 0;
+      const errH = !hEl.value.trim() || hargaMurni <= 0;
 
       markFieldError(pEl, errP);
       markFieldError(tDispEl, errT);
@@ -2170,7 +2185,7 @@
           namaPangkalan: pEl.value.trim(),
           tanggalKirim: tValEl.value.trim(),
           jumlahKirim: Number(jEl.value),
-          hargaSatuan: Number(hEl.value),
+          hargaSatuan: hargaMurni,
           keterangan: editingTx.keterangan || ''
         });
         if (!res.ok) throw new Error(res.error || 'Gagal menyimpan');
@@ -2213,7 +2228,7 @@
 
       if (isPartial && !isCicilanOriginItem(editingTx)) {
         const nomEl = document.getElementById('m_nominalBayar');
-        nominalDibayar = Number(nomEl.value || 0);
+        nominalDibayar = getAngkaMurni(nomEl);
         const total = Number(editingTx.jumlahBayar || 0);
         const errNom = !nomEl.value.trim() || nominalDibayar <= 0 || nominalDibayar >= total;
         markFieldError(nomEl, errNom);
